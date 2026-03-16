@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wealth Builder 2025 | Portfolio Rebalancing</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">WB</div>
+                <h1>Wealth Builder</h1>
+            </div>
+            <nav>
+                <button class="nav-btn active" data-screen="dashboard">
+                    <span class="icon">📊</span> Dashboard
+                </button>
+                <button class="nav-btn" data-screen="holdings">
+                    <span class="icon">💼</span> My Holdings
+                </button>
+                <button class="nav-btn" data-screen="history">
+                    <span class="icon">📜</span> History
+                </button>
+                <button class="nav-btn" data-screen="edit-plan">
+                    <span class="icon">⚙️</span> Edit Plan
+                </button>
+            </nav>
+            <div class="user-profile">
+                <div class="avatar">AS</div>
+                <div class="info">
+                    <p class="name" id="user-name">Amit Sharma</p>
+                    <p class="id">ID: C001</p>
+                </div>
+            </div>
+        </aside>
+
+        <main class="content">
+            <!-- Dashboard Screen -->
+            <section id="screen-dashboard" class="screen active">
+                <header>
+                    <h2>Rebalancing Dashboard</h2>
+                    <p>Comparison with "Wealth Builder 2025" Model Portfolio</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <label>Total Portfolio Value</label>
+                        <p class="value" id="dash-total-value">₹ 0</p>
+                    </div>
+                   
+                    <div class="stat-card">
+                        <label>Fresh Cash Needed</label>
+                        <p class="value" id="dash-cash-needed">₹ 0</p>
+                    </div>
+                </div>
+
+                <div class="table-container">
+                    <table id="rebalance-table">
+                        <thead>
+                            <tr>
+                                <th>Fund Name</th>
+                                <th>Target %</th>
+                                <th>Current %</th>
+                                <th>Drift %</th>
+                                <th>Action</th>
+                                <th>Amount</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-footer">
+                    <div class="summary-details">
+                        <p>Total to BUY: <span id="total-buy">₹ 0</span></p>
+                        <p>Total to SELL: <span id="total-sell">₹ 0</span></p>
+                    </div>
+                    <button id="save-rebalance" class="primary-btn">Save Rebalancing Plan</button>
+                </div>
+            </section>
+
+            <!-- Current Holdings Screen -->
+            <section id="screen-holdings" class="screen">
+                <header>
+                    <h2>Current Investments</h2>
+                    <p>All funds currently in your portfolio</p>
+                </header>
+                <div class="table-container">
+                    <table id="holdings-table">
+                        <thead>
+                            <tr>
+                                <th>Fund ID</th>
+                                <th>Fund Name</th>
+                                <th>Current Value</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Populated by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- History Screen -->
+            <section id="screen-history" class="screen">
+                <header>
+                    <h2>Rebalancing History</h2>
+                    <p>Past recommendations and their status</p>
+                </header>
+                <div class="history-list" id="history-container">
+                    <!-- Populated by JS -->
+                </div>
+            </section>
+
+            <!-- Edit Plan Screen -->
+            <section id="screen-edit-plan" class="screen">
+                <header>
+                    <h2>Edit Recommended Plan</h2>
+                    <p>Adjust target allocations for Wealth Builder 2025</p>
+                </header>
+                <form id="edit-plan-form" class="glass-form">
+                    <div id="plan-inputs">
+                        <!-- Populated by JS -->
+                    </div>
+                    <div class="form-footer">
+                        <p class="total-pct">Total: <span id="total-target-pct">0%</span></p>
+                        <button type="submit" id="save-plan-btn" class="primary-btn" disabled>Recalculate & Save</button>
+                    </div>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <!-- Notification Toast -->
+    <div id="toast" class="toast"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
